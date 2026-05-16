@@ -1,24 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\shany\\source\\repos\\messFeedback2\\messFeedback2\\messFeedback2.csproj": {}
+    "C:\\Users\\Hp\\Downloads\\messFeedback2\\messFeedback2\\messFeedback2\\messFeedback2.csproj": {}
   },
   "projects": {
-    "C:\\Users\\shany\\source\\repos\\messFeedback2\\messFeedback2\\messFeedback2.csproj": {
+    "C:\\Users\\Hp\\Downloads\\messFeedback2\\messFeedback2\\messFeedback2\\messFeedback2.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\shany\\source\\repos\\messFeedback2\\messFeedback2\\messFeedback2.csproj",
-        "projectName": "messFeedback2",
-        "projectPath": "C:\\Users\\shany\\source\\repos\\messFeedback2\\messFeedback2\\messFeedback2.csproj",
-        "packagesPath": "C:\\Users\\shany\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\shany\\source\\repos\\messFeedback2\\messFeedback2\\obj\\",
+        "projectUniqueName": "C:\\Users\\Hp\\Downloads\\messFeedback2\\messFeedback2\\messFeedback2\\messFeedback2.csproj",
+        "projectName": "messFeedback2_dev",
+        "projectPath": "C:\\Users\\Hp\\Downloads\\messFeedback2\\messFeedback2\\messFeedback2\\messFeedback2.csproj",
+        "packagesPath": "C:\\Users\\Hp\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Hp\\Downloads\\messFeedback2\\messFeedback2\\messFeedback2\\obj\\",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\shany\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Users\\Hp\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -26,7 +22,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -46,12 +41,22 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net10.0-windows": {
           "framework": "net10.0-windows7.0",
           "targetAlias": "net10.0-windows",
+          "dependencies": {
+            "Microsoft.Data.SqlClient": {
+              "target": "Package",
+              "version": "[7.0.1, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.9.1, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -71,7 +76,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.203/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

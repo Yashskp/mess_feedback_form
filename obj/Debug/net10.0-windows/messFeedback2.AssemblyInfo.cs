@@ -11,12 +11,12 @@
 using System;
 using System.Reflection;
 
-[assembly: System.Reflection.AssemblyCompanyAttribute("messFeedback2")]
+[assembly: System.Reflection.AssemblyCompanyAttribute("messFeedback2_dev")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d91368769d780ac7b6c3a0de01deb7dfe47a7044")]
-[assembly: System.Reflection.AssemblyProductAttribute("messFeedback2")]
-[assembly: System.Reflection.AssemblyTitleAttribute("messFeedback2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d021c7c7e112ba441c1aa480791c0df289c86f1")]
+[assembly: System.Reflection.AssemblyProductAttribute("messFeedback2_dev")]
+[assembly: System.Reflection.AssemblyTitleAttribute("messFeedback2_dev")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 [assembly: System.Runtime.Versioning.TargetPlatformAttribute("Windows7.0")]
 [assembly: System.Runtime.Versioning.SupportedOSPlatformAttribute("Windows7.0")]

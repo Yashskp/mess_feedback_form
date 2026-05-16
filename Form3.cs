@@ -14,6 +14,16 @@ namespace messFeedback2
         {
             InitializeComponent();
             StyleForm(); // Apply colors and styling
+            LoadStats();
+            this.VisibleChanged += Form3_VisibleChanged;
+        }
+
+        private void Form3_VisibleChanged(object? sender, EventArgs e)
+        {
+            if (this.Visible)
+            {
+                LoadStats();
+            }
         }
 
         // Method to make form look beautiful
@@ -129,34 +139,25 @@ namespace messFeedback2
         // button2_Click - Admin Dashboard Button
         private void button2_Click(object sender, EventArgs e)
         {
-            // Show message that admin dashboard is coming soon
-            MessageBox.Show(
-                "🎯 Admin Dashboard\n\n" +
-                "This feature will show:\n" +
-                "✅ All submitted feedbacks\n" +
-                "✅ Filter by meal type\n" +
-                "✅ Filter by category\n" +
-                "✅ Statistics and analytics\n\n" +
-                "Currently under development!",
-                "Admin Dashboard",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
-
-            // TODO: When you create admin form (Form2 or frmAdminDashboard), 
-            // uncomment these lines:
-            /*
             try
             {
-                Form2 adminForm = new Form2(); // Change Form2 to your admin form name
-                adminForm.Show();
-                this.Hide();
-                adminForm.FormClosed += (s, args) => this.Show();
+                using (var login = new AdminLogin())
+                {
+                    var res = login.ShowDialog(this);
+                    if (res == DialogResult.OK && !string.IsNullOrEmpty(login.LoggedInUsername))
+                    {
+                        Form2 adminForm = new Form2(login.LoggedInUsername);
+                        adminForm.Show();
+                        this.Hide();
+                        adminForm.FormClosed += (s, args) => this.Show();
+                    }
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message);
+                MessageBox.Show("Error opening admin dashboard: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            */
         }
 
         // button3_Click - Exit Button
@@ -184,6 +185,36 @@ namespace messFeedback2
 
             // You can add more initialization code here
             // For example: Load statistics, check database connection, etc.
+        }
+
+        private void LoadStats()
+        {
+            try
+            {
+                var stats = DbHelper.GetStats();
+                if (lblTotalValue != null) lblTotalValue.Text = stats.total.ToString();
+                if (lblAvgValue != null) lblAvgValue.Text = stats.average.ToString("0.##");
+                if (lblWeekValue != null) lblWeekValue.Text = stats.weekCount.ToString();
+
+                // Safely set top header labels by name (avoid direct field reference)
+                var topTotal = this.Controls.Find("lblTotalTop", true);
+                if (topTotal.Length > 0 && topTotal[0] is Label lt) lt.Text = stats.total.ToString();
+
+                var topAvg = this.Controls.Find("lblAvgTop", true);
+                if (topAvg.Length > 0 && topAvg[0] is Label la) la.Text = stats.average.ToString("0.##");
+
+                var topWeek = this.Controls.Find("lblWeekTop", true);
+                if (topWeek.Length > 0 && topWeek[0] is Label lw) lw.Text = stats.weekCount.ToString();
+            }
+            catch
+            {
+                // If stats cannot be loaded, leave defaults (0)
+            }
+        }
+
+        private void lblWeekTop_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

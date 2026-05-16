@@ -6,6 +6,17 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Avoid generating native apphost.exe during development to reduce file lock errors -->
+    <GenerateAppHost>false</GenerateAppHost>
+    <!-- Use a temporary assembly name for development builds so the original exe is not overwritten when running -->
+    <AssemblyName>messFeedback2_dev</AssemblyName>
+    <!-- Output to a separate folder to avoid locking issues with the main bin during development -->
+    <OutputPath>bin\Debug\net10.0-windows-dev\</OutputPath>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.1" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+  </ItemGroup>
 
 </Project>
